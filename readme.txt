@@ -1,7 +1,7 @@
 === Export Without Shortcodes ===
 Contributors: giuse
-Stable tag: 0.0.1
-Tested up to: 5.7
+Stable tag: 0.0.2
+Tested up to: 6.0
 Requires at least: 4.6
 Tags: exporting, export
 Requires PHP: 5.6
@@ -24,4 +24,15 @@ You can even use it on the same website if you want to convert the content of a 
 
 If a plugin introduces a specific shortcode, and you want to convert that shortcode to pure HTML, then that plugin has to be active during the exporting process.
 
-No settings for this plugin, it just works when you export the content from Tools => Export.
+Export Without Shortcodes works when you export the content from Tools => Export.
+
+In Tools => Export you will also find a field where you can list the shortcodes that you want to keep.
+
+
+== Changelog ==
+
+= 0.0.2 =
+* Added: settings in Tools => Export to decide which shortcodes should be kept
+
+= 0.0.1 =
+* First release

@@ -5,7 +5,7 @@ Description: During the exporting process it converts the shortcodes to HTML.
 Author: Jose Mortellaro
 Author URI: https://josemortellaro.com
 Domain Path: /languages/
-Version: 0.0.1
+Version: 0.0.2
 */
 /*  This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -18,10 +18,8 @@ GNU General Public License for more details.
 */
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly
 
-add_filter( 'the_content_export','eos_ews_do_shortcode_during_export' );
-//It filters the content during the exporting process to run the shortcodes
-function eos_ews_do_shortcode_during_export( $content ){
-  if( class_exists( 'WPBMap' ) ) WPBMap::addAllMappedShortcodes();
-  if( class_exists( 'EosbMap' ) ) EosbMap::addAllMappedShortcodes();
-  return do_shortcode( $content );
-}
+//Definitions
+define( 'EOS_EWS_PLUGIN_DIR',untrailingslashit( dirname( __FILE__ ) ) );
+define( 'EOS_EWS_PLUGIN_URL', untrailingslashit( plugins_url( '', __FILE__ ) ) );
+
+is_admin() && require_once EOS_EWS_PLUGIN_DIR.'/inc/ews-admin.php';
