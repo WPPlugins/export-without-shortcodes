@@ -1,8 +1,7 @@
 === Export Without Shortcodes: convert to pure HTML the exported content ===
 Contributors: giuse
-Donate link: buymeacoffee.com/josem
 Stable tag: 0.0.3
-Tested up to: 7.2
+Tested up to: 6.0
 Requires at least: 4.6
 Tags: exporting, export
 Requires PHP: 5.6
