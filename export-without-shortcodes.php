@@ -5,7 +5,7 @@ Description: During the exporting process it converts the shortcodes to HTML.
 Author: Jose Mortellaro
 Author URI: https://josemortellaro.com
 Domain Path: /languages/
-Version: 0.0.2
+Version: 0.0.3
 */
 /*  This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by

@@ -13,22 +13,26 @@ function eos_ews_do_shortcode_during_export( $content ){
   $start_slash = uniqid();
   $end = uniqid();
   $space = uniqid();
-  if( $shortcodesA && !empty( $shortcodesA ) ){
-    $shortcodesA = array_filter( $shortcodesA );
-    foreach( $shortcodesA as $shortcode_name ){
-      if( '' !== $shortcode_name ){
-        $content = str_replace( '['.$shortcode_name.']',$start.$shortcode_name.$end,$content );
-        $content = str_replace( '['.$shortcode_name.' ',$start.$shortcode_name.$space,$content );
-        $content = str_replace( '[/'.$shortcode_name.']',$start_slash.$shortcode_name.$end,$content );
+  if( $shortcodesA && is_array( $shortcodesA ) ){
+    if( $shortcodesA && !empty( $shortcodesA ) ){
+      $shortcodesA = array_filter( $shortcodesA );
+      foreach( $shortcodesA as $shortcode_name ){
+        if( '' !== $shortcode_name ){
+          $content = str_replace( '['.$shortcode_name.']',$start.$shortcode_name.$end,$content );
+          $content = str_replace( '['.$shortcode_name.' ',$start.$shortcode_name.$space,$content );
+          $content = str_replace( '[/'.$shortcode_name.']',$start_slash.$shortcode_name.$end,$content );
+        }
       }
     }
   }
   $content = do_shortcode( $content );
-  foreach( $shortcodesA as $shortcode_name ){
-    if( '' !== $shortcode_name ){
-      $content = str_replace( $start.$shortcode_name.$end,'['.$shortcode_name.']',$content );
-      $content = str_replace( $start.$shortcode_name.$space,'['.$shortcode_name.' ',$content );
-      $content = str_replace( $start_slash.$shortcode_name.$end,'[/'.$shortcode_name.']',$content );
+  if( $shortcodesA && is_array( $shortcodesA ) ){
+    foreach( $shortcodesA as $shortcode_name ){
+      if( '' !== $shortcode_name ){
+        $content = str_replace( $start.$shortcode_name.$end,'['.$shortcode_name.']',$content );
+        $content = str_replace( $start.$shortcode_name.$space,'['.$shortcode_name.' ',$content );
+        $content = str_replace( $start_slash.$shortcode_name.$end,'[/'.$shortcode_name.']',$content );
+      }
     }
   }
   return $content;

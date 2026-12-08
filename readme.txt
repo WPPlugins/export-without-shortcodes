@@ -1,7 +1,8 @@
-=== Export Without Shortcodes ===
+=== Export Without Shortcodes: convert to pure HTML the exported content ===
 Contributors: giuse
-Stable tag: 0.0.2
-Tested up to: 6.0
+Donate link: buymeacoffee.com/josem
+Stable tag: 0.0.3
+Tested up to: 7.2
 Requires at least: 4.6
 Tags: exporting, export
 Requires PHP: 5.6
@@ -30,6 +31,9 @@ In Tools => Export you will also find a field where you can list the shortcodes 
 
 
 == Changelog ==
+
+= 0.0.3 =
+* Fixed: PHP warning
 
 = 0.0.2 =
 * Added: settings in Tools => Export to decide which shortcodes should be kept
